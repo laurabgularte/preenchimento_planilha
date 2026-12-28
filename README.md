@@ -1,4 +1,4 @@
-# preenchimento_planilha
+**Preenchimento de planilha de certificação de rede**
 
 Automação em Python para ler arquivos `.kmz` (OLT, PON e elementos ópticos), aplicar regras de filtragem/categorização e preencher planilhas de certificação GPON em `.xlsx` com backup automático e modo `--dry-run`.
 
@@ -16,4 +16,4 @@ Automação em Python para ler arquivos `.kmz` (OLT, PON e elementos ópticos), 
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
-preencher-planilha --kmz "AHS - JOSE LUIS BERNARDES.kmz" --excel "Planilha Certificação de Rede GPON.xlsx" --dry-run
+preencher-planilha --kmz "IBR - Laura Gularte.kmz" --excel "Planilha Certificação de Rede GPON.xlsx" --dry-run
