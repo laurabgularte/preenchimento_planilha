@@ -7,9 +7,7 @@ from preenchimento_planilha.kmz_parser import ler_elementos_kmz
 from preenchimento_planilha.rules import categorizar_itens
 
 
-def test_preencher_planilha_dry_run_e_salvar(
-    kmz_exemplo: Path, planilha_exemplo: Path
-) -> None:
+def test_preencher_planilha_dry_run_e_salvar(kmz_exemplo: Path, planilha_exemplo: Path) -> None:
     elementos, _ = ler_elementos_kmz(kmz_exemplo)
     dados = categorizar_itens(elementos)
 

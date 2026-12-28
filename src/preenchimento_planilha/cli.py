@@ -58,9 +58,10 @@ def construir_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
 
-    nome_kmz = args.kmz or input(
-        "Digite o nome do arquivo KMZ (ex: AHS - JOSE LUIS BERNARDES.kmz): "
-    ).strip()
+    nome_kmz = (
+        args.kmz
+        or input("Digite o nome do arquivo KMZ (ex: AHS - JOSE LUIS BERNARDES.kmz): ").strip()
+    )
     caminho_kmz = resolver_caminho_kmz(nome_kmz, args.downloads_dir)
     if caminho_kmz is None:
         print(f"Aviso: arquivo '{nome_kmz}' não encontrado na pasta atual nem em Downloads.")

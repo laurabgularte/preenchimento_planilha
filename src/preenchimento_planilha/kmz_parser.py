@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
@@ -24,12 +25,15 @@ def _extrair_olt_pon(nome_folder: str, olt_atual: str, pon_atual: str) -> tuple[
 
     nova_olt = olt_atual
     nova_pon = pon_atual
-    for parte in nome_folder.split():
-        upper_parte = parte.upper()
-        if upper_parte.startswith("OLT"):
-            nova_olt = upper_parte.replace("OLT-", "").replace("OLT", "").strip()
-        elif "PON" in upper_parte:
-            nova_pon = upper_parte.replace("PON", "").strip()
+
+    match_olt = re.search(r"\bOLT[-_\s:]*([A-Z0-9]+)\b", upper_folder)
+    if match_olt:
+        nova_olt = match_olt.group(1).strip()
+
+    match_pon = re.search(r"\bPON[-_\s:]*([A-Z0-9]+)\b", upper_folder)
+    if match_pon:
+        nova_pon = match_pon.group(1).strip()
+
     return nova_olt, nova_pon
 
 
@@ -37,7 +41,15 @@ def _iter_folders(elemento: ET.Element, ns: dict[str, str]) -> list[ET.Element]:
     folders = elemento.findall("kml:Folder", ns)
     if folders:
         return folders
-    return elemento.findall("Folder")
+    folders = elemento.findall("Folder")
+    if folders:
+        return folders
+    doc = elemento.find("kml:Document", ns)
+    if doc is None:
+        doc = elemento.find("Document")
+    if doc is not None:
+        return doc.findall("kml:Folder", ns) or doc.findall("Folder")
+    return []
 
 
 def _iter_placemarks(elemento: ET.Element, ns: dict[str, str]) -> list[ET.Element]:
